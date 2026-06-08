@@ -1,0 +1,20 @@
+# PyInstaller build outputs
+build/
+dist/
+*.spec
+
+# Local settings persistence
+config.json
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.conda/
+venv/
+env/
+.env
+
+# IDE settings
+.vscode/
+.idea/

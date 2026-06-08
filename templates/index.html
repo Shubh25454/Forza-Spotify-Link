@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forza Spotify Link</title>
+    <!-- Google Fonts: Rajdhani (Futuristic Racing Look) & Outfit (Sleek Controls) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="glow-overlay"></div>
+    <div class="app-container">
+        
+        <!-- Header Section -->
+        <header>
+            <div class="title-section">
+                <h1>FORZA SPOTIFY LINK</h1>
+                <p class="subtitle">UDP Telemetry & Media Automation Bridge</p>
+            </div>
+            <div class="status-indicators">
+                <div id="status-telemetry" class="status-pill disconnected">
+                    <span class="status-dot"></span>
+                    FORZA TELEMETRY: <span class="status-text">OFFLINE</span>
+                </div>
+                <div id="status-spotify" class="status-pill active">
+                    <span class="status-dot"></span>
+                    SPOTIFY ACTIVE
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-grid">
+            
+            <!-- Column 1: Live Telemetry HUD -->
+            <section class="card telemetry-card">
+                <h2 class="card-title">TELEMETRY MONITOR</h2>
+                <div class="hud-container">
+                    
+                    <!-- Digital Speedometer -->
+                    <div class="speedometer-box">
+                        <span id="hud-speed" class="speed-value">0</span>
+                        <span class="speed-unit">MPH</span>
+                    </div>
+
+                    <!-- Gear Display -->
+                    <div class="gear-box">
+                        <span class="gear-label">GEAR</span>
+                        <span id="hud-gear" class="gear-value">N</span>
+                    </div>
+                </div>
+
+                <!-- Tachometer (RPM Bar) -->
+                <div class="tachometer-section">
+                    <div class="rpm-labels">
+                        <span>RPM</span>
+                        <span id="hud-rpm-value">0</span>
+                    </div>
+                    <div class="rpm-bar-container">
+                        <div id="hud-rpm-bar" class="rpm-bar"></div>
+                        <div class="redline-marker"></div>
+                    </div>
+                    <div id="redline-flash" class="redline-alert-text">SHIFT UP</div>
+                </div>
+            </section>
+
+            <!-- Column 2: Media & Overlay Controller -->
+            <section class="card media-card">
+                <h2 class="card-title">SPOTIFY CONTROLLER</h2>
+                
+                <!-- Song details widget -->
+                <div class="player-widget">
+                    <div class="song-meta">
+                        <h3 id="song-title" class="song-title">NO TRACK PLAYING</h3>
+                        <p id="song-artist" class="song-artist">UNKNOWN ARTIST</p>
+                    </div>
+                    <div class="media-buttons">
+                        <button onclick="sendMediaControl('prev')" class="btn-media" title="Previous Track">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                        </button>
+                        <button onclick="sendMediaControl('play')" class="btn-media btn-play" title="Play">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M8 5v14l11-7z"/></svg>
+                        </button>
+                        <button onclick="sendMediaControl('pause')" class="btn-media btn-pause" style="display: none;" title="Pause">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                        </button>
+                        <button onclick="sendMediaControl('next')" class="btn-media" title="Next Track">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Overlay customization form -->
+                <div class="customization-section">
+                    <h3 class="section-subtitle">OVERLAY HUD OPTIONS</h3>
+                    <div class="form-group">
+                        <label for="station_name">RADIO STATION LABEL</label>
+                        <input type="text" id="station_name" value="HORIZON PULSE" placeholder="e.g. HORIZON PULSE">
+                    </div>
+                    <div class="form-group">
+                        <label for="hud_side">HUD SCREEN SIDE</label>
+                        <select id="hud_side">
+                            <option value="left">Left Side (above map)</option>
+                            <option value="right">Right Side</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>HUD THEME ACCENT</label>
+                        <div class="color-palette">
+                            <button onclick="setThemeAccent('#ff007f')" class="color-dot active" style="background-color: #ff007f;" title="Horizon Pulse (Pink)"></button>
+                            <button onclick="setThemeAccent('#99ff33')" class="color-dot" style="background-color: #99ff33;" title="Bass Arena (Lime)"></button>
+                            <button onclick="setThemeAccent('#ffcc00')" class="color-dot" style="background-color: #ffcc00;" title="Block Party (Gold)"></button>
+                            <button onclick="setThemeAccent('#00ccff')" class="color-dot" style="background-color: #00ccff;" title="XS Radio (Cyan)"></button>
+                            <button onclick="setThemeAccent('#a1a1aa')" class="color-dot" style="background-color: #a1a1aa;" title="Streamer Mode (Slate)"></button>
+                        </div>
+                    </div>
+                    <button onclick="triggerHUDTest()" class="btn btn-test">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="margin-right:8px;"><path d="M15 3h6v6M10 14L21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                        PREVIEW RADIO HUD ON GAME
+                    </button>
+                </div>
+            </section>
+
+            <!-- Column 3: Volume Automation Config -->
+            <section class="card config-card">
+                <h2 class="card-title">AUTOMATION CONTROLLER</h2>
+
+                <!-- Automation Toggles & Sliders -->
+                <div class="config-section">
+                    
+                    <!-- Speed Based Volume -->
+                    <div class="toggle-header">
+                        <div>
+                            <h3 class="config-name">SPEED-BASED VOLUME</h3>
+                            <p class="config-desc">Scale Spotify volume as your speed increases</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="enable_speed_volume">
+                            <span class="slider-toggle"></span>
+                        </label>
+                    </div>
+
+                    <div class="slider-group" id="speed-volume-settings">
+                        <div class="slider-row">
+                            <label>VOLUME LIMITS: <span id="vol-limits-text">30% - 100%</span></label>
+                            <div class="range-inputs">
+                                <input type="range" id="min_volume" min="0" max="1" step="0.05" value="0.3">
+                                <input type="range" id="max_volume" min="0" max="1" step="0.05" value="1.0">
+                            </div>
+                        </div>
+                        <div class="slider-row">
+                            <label>SPEED RANGE: <span id="speed-range-text">0 - 150 MPH</span></label>
+                            <div class="range-inputs">
+                                <input type="range" id="min_speed" min="0" max="100" step="5" value="0">
+                                <input type="range" id="max_speed" min="50" max="250" step="10" value="150">
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="divider">
+
+                    <!-- Menu Auto Ducking -->
+                    <div class="toggle-header">
+                        <div>
+                            <h3 class="config-name">AUTO-DUCK IN MENUS/RACES</h3>
+                            <p class="config-desc">Duck music in pause screens, loading, or race events</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="enable_auto_duck" checked>
+                            <span class="slider-toggle"></span>
+                        </label>
+                    </div>
+
+                    <div class="slider-group" id="auto-duck-settings">
+                        <div class="slider-row">
+                            <label>DUCK VOLUME LEVEL: <span id="duck-vol-text">15%</span></label>
+                            <input type="range" id="duck_volume" min="0" max="0.5" step="0.05" value="0.15">
+                        </div>
+                    </div>
+
+                    <hr class="divider">
+
+                    <!-- Idle Auto Pause -->
+                    <div class="toggle-header">
+                        <div>
+                            <h3 class="config-name">AUTO-PAUSE ON DISCONNECT</h3>
+                            <p class="config-desc">Pause Spotify if game telemetry stops completely</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="enable_auto_pause">
+                            <span class="slider-toggle"></span>
+                        </label>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 25px;">
+                        <label for="process_name">TARGET AUDIO PROCESS</label>
+                        <input type="text" id="process_name" value="spotify.exe" placeholder="e.g. spotify.exe">
+                    </div>
+                    
+                    <button onclick="saveConfiguration()" class="btn btn-primary">
+                        SAVE SETTINGS
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>
